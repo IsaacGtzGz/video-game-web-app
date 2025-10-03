@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web de Videojuegos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>Web de Videojuegos</h1>
+      </div>
+    </header>
+
+    <div class="container">
+      <h2>Lista de Juegos</h2>
+      <ul>
+        {% for juego in lista_juegos %}
+          <li>
+            <strong>{{ juego.titulo }}</strong><br />
+            Género: {{ juego.genero }}<br />
+            Plataforma: {{ juego.plataforma }}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </body>
+</html>
